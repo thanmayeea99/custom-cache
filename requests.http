@@ -1,0 +1,36 @@
+### PUT without TTL (store permanently)
+PUT http://localhost:8000/cache
+Content-Type: application/json
+
+{
+  "key": "greeting",
+  "value": { "msg": "hello world" }
+}
+
+### PUT with TTL (10 seconds)
+PUT http://localhost:8000/cache
+Content-Type: application/json
+
+{
+  "key": "temp",
+  "value": { "msg": "expires soon" },
+  "ttl_seconds": 10
+}
+
+### GET greeting
+GET http://localhost:8000/cache/greeting
+
+### GET temp
+GET http://localhost:8000/cache/temp
+
+### DELETE greeting
+DELETE http://localhost:8000/cache/greeting
+
+### GET greeting after delete (should be 404)
+GET http://localhost:8000/cache/greeting
+
+### Metrics
+GET http://localhost:8000/metrics
+
+### Health check
+GET http://localhost:8000/health
